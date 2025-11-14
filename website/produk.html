@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Daftar Ikan | MEGAHTRI STORE</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body { background:#000; color:#fff; overflow-x:hidden; }
+  canvas#particles { position:fixed; top:0;left:0;width:100%;height:100%;z-index:-1;background:#000; }
+  header { text-align:center; padding:25px 10px; }
+  header h1 { color:#00bfff;font-size:1.8em;text-shadow:0 0 15px #00bfff,0 0 25px #ff00ff;animation:fadeDown 2s ease; }
+  header p { color:#bbb;font-size:1em;margin-top:5px;animation:fadeDown 2.5s ease; }
+  a.back { display:inline-block;margin:15px auto;color:#00bfff;text-decoration:none; transition:color .2s; }
+  a.back:hover { color:#ff00ff; }
+  .container { width:95%; max-width:1000px; margin:20px auto; }
+
+  #fishList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .fish-card { 
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    background:rgba(20,20,20,0.5); 
+    border:1px dashed rgba(0,191,255,0.3); 
+    border-radius:12px; 
+    padding:12px; 
+    min-height:100px;
+    box-shadow:0 0 15px rgba(0,191,255,0.3);
+    transition:all 0.3s ease;
+    text-align:center;
+    flex-direction: column;
+  }
+  .fish-card:hover { transform:scale(1.02); box-shadow:0 0 25px rgba(255,0,255,0.6); }
+  .fish-card img {
+    width:80px; 
+    height:80px; 
+    border-radius:10px; 
+    object-fit:cover; 
+    margin-bottom:10px; 
+    border:2px solid #00bfff; 
+  }
+  .fish-info { flex:1; width:100%; }
+  .fish-title { font-size:1.2em; color:#00bfff; margin-bottom:6px; }
+  .fish-price { color:#ff00ff; font-size:1em; margin-bottom:10px; }
+  .btn { display:inline-block; padding:8px 18px; border:none; border-radius:6px; background:linear-gradient(90deg,#00bfff,#ff00ff); color:#fff; font-weight:600; text-decoration:none; transition:transform .2s ease; cursor:pointer; }
+  .btn:hover { transform:scale(1.05); }
+  footer { text-align:center; color:#777; font-size:.9em; margin:40px 0; }
+
+  @keyframes fadeDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <h1>🐟 Daftar Ikan MEGAHTRI STORE</h1>
+  <p>Harga bersahabat, ikan segar, dan pelayanan cepat 💧</p>
+  <a href="index.html" class="back">← Kembali ke Halaman Utama</a>
+</header>
+
+<div class="container">
+  <div id="fishList"></div>
+</div>
+
+<footer>© 2025 MEGAHTRI STORE | FISH IT - All Rights Reserved</footer>
+
+<script>
+const ikanList = [
+  {nama:"MEGA FROSTBORN 129.5TON", harga:270000, img:"https://i.imgur.com/GwohUWH.jpeg"},
+  {nama:"LOCHNESS ( DINO )", harga:45000, img:"https://i.imgur.com/5384NB9.jpeg"},
+  {nama:"ELSHARK GRAN MAJA", harga:45000, img:"https://i.imgur.com/7daybAG.png"},
+  {nama:"SHINY ZOMBIE MEGALODON", harga:45000, img:"https://i.imgur.com/GovOwSA.png"},
+  {nama:"BIG TALON SERPENT", harga:40000, img:"https://i.imgur.com/2lp8LGC.png"},
+  {nama:"ZOMBIE MEGALODON", harga:40000, img:"https://i.imgur.com/u5z4OzE.png"},
+  {nama:"MEGALODON", harga:35000, img:"https://i.imgur.com/76BflIr.png"},
+  {nama:"BIG ROBOT KRAKEN MUTASI ALBINO", harga:35000, img:"https://i.imgur.com/JpxdWIH.png"},
+  {nama:"SHINY ROBOT KRAKEN", harga:30000, img:"https://i.imgur.com/1hSO7Od.png"},
+  {nama:"ROBOT KRAKEN", harga:25000, img:"https://i.imgur.com/R0PAgPU.png"},
+  {nama:"THIN ARMOR SHARK MUTASI HOLOGRAM", harga:25000, img:"https://i.imgur.com/u88U7V3.png"},
+  {nama:"ORCA MUTASI BATU", harga:20000, img:"https://i.imgur.com/ipnc5ci.png"},
+  {nama:"WORM FISH", harga:20000, img:"https://i.imgur.com/STqAkAe.png"},
+  {nama:"SKELETON NARWHAL MUTASI MOON FRAGMENT", harga:20000, img:"https://i.imgur.com/wYgQcbL.png"},
+  {nama:"SCARE MUTASI ALBINO", harga:20000, img:"https://i.imgur.com/7qRkQBV.png"},
+  {nama:"SHINY SCARE", harga:17000, img:"https://i.imgur.com/Hmiv7VN.png"},
+  {nama:"BONE WHALE MUTASI ALBINO", harga:17000, img:"https://i.imgur.com/vG4KEKM.png"},
+  {nama:"BONE WHALE", harga:15000, img:"https://i.imgur.com/82TyJKY.png"},
+  {nama:"PANTHER EEL", harga:15000, img:"https://i.imgur.com/ulmUqVL.png"},
+  {nama:"GLADIATOR SHARK", harga:15000, img:"https://i.imgur.com/HOVZhUJ.png"},
+  {nama:"GREAT WHALE ( PAUS )", harga:15000, img:"https://i.imgur.com/36ZTAPM.png"},
+  {nama:"ZOMBIE SHARK MUTASI MIDNIGHT", harga:15000, img:"https://i.imgur.com/lV55Ge6.png"},
+  {nama:"KING CRAB", harga:15000, img:"https://i.imgur.com/Tp5915x.png"},
+  {nama:"CRYSTAL CRAB", harga:15000, img:"https://i.imgur.com/EOgUtGN.png"},
+];
+
+const container = document.getElementById('fishList');
+
+function renderFish(){
+  container.innerHTML = "";
+  for(let ikan of ikanList){
+    container.insertAdjacentHTML('beforeend',`
+      <div class='fish-card'>
+        <img src='${ikan.img}' alt='${ikan.nama}'>
+        <div class='fish-info'>
+          <div class='fish-title'>${ikan.nama}</div>
+          <div class='fish-price'>💰 Rp ${ikan.harga.toLocaleString()}</div>
+          <a href="https://wa.me/6285216963038?text=Halo%20MEGAHTRI%20STORE,%20saya%20ingin%20beli%20${encodeURIComponent(ikan.nama)}" class="btn" target="_blank">Beli Sekarang</a>
+        </div>
+      </div>
+    `);
+  }
+}
+
+window.addEventListener('load', renderFish);
+
+// ======= Partikel Neon =======
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particlesArray=[], w, h;
+
+function initCanvas(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  particlesArray = [];
+  for(let i=0;i<60;i++){
+    particlesArray.push({
+      x:Math.random()*w,
+      y:Math.random()*h,
+      r:Math.random()*2+1,
+      dx:(Math.random()-0.5)*0.5,
+      dy:(Math.random()-0.5)*0.5,
+      color:Math.random()>0.5?'#00bfff':'#ff00ff'
+    });
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  for(let p of particlesArray){
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2,false);
+    ctx.fillStyle=p.color;
+    ctx.shadowBlur=10;
+    ctx.shadowColor=p.color;
+    ctx.fill();
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.x<0||p.x>w) p.dx*=-1;
+    if(p.y<0||p.y>h) p.dy*=-1;
+  }
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener('resize', initCanvas);
+initCanvas();
+animate();
+</script>
+
+</body>
+</html>
+

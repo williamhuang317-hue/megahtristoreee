@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>MEGAHTRI STORE | Jual Beli Ikan Fish It Terpercaya</title>
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+  body {
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+  }
+
+  /* Partikel background */
+  canvas#particles {
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    z-index:-1;
+    background:#000;
+  }
+
+  header {
+    text-align:center;
+    padding-top:80px;
+    padding-bottom:60px;
+    animation:fadeDown 1.5s ease;
+  }
+
+  header img {
+    width:130px;
+    height:auto;
+    margin-bottom:20px;
+    filter:drop-shadow(0 0 15px #00bfff);
+  }
+
+  h1 {
+    color:#00bfff;
+    font-size:1.8em;
+    text-shadow:0 0 15px #00bfff,0 0 25px #ff00ff;
+  }
+
+  p.tagline {
+    color:#bbb;
+    margin:10px 0 25px;
+    font-size:1em;
+    text-shadow:0 0 10px rgba(255,255,255,0.2);
+  }
+
+  a.btn {
+    display:inline-block;
+    background:linear-gradient(90deg,#00bfff,#ff00ff);
+    color:#fff;
+    padding:12px 26px;
+    border-radius:30px;
+    font-weight:600;
+    text-decoration:none;
+    transition:transform .3s ease, box-shadow .3s ease;
+    box-shadow:0 0 15px rgba(0,191,255,0.4);
+  }
+  a.btn:hover {
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(255,0,255,0.6);
+  }
+
+  section.footer {
+    text-align:center;
+    margin-top:80px;
+    color:#aaa;
+    font-size:0.95em;
+    animation:fadeUp 2s ease;
+  }
+
+  @keyframes fadeDown {
+    from {opacity:0; transform:translateY(-20px);}
+    to {opacity:1; transform:translateY(0);}
+  }
+  @keyframes fadeUp {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+  }
+
+  /* Responsif */
+  @media(max-width:600px){
+    h1 {font-size:1.5em;}
+    p.tagline {font-size:0.9em;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <img src="logo.png" alt="Logo MEGAHTRI STORE">
+  <h1>JUAL BELI IKAN FISH IT TERPERCAYA 🐟</h1>
+  <p class="tagline">Kepuasan pelanggan adalah tujuan utama kami</p>
+  <a href="produk.html" class="btn">Lihat - Lihat dulu yukk</a>
+</header>
+
+<section class="footer">
+  © 2025 MEGAHTRI STORE | FISH IT - All Rights Reserved
+</section>
+
+<script>
+  // Efek partikel neon lembut
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particlesArray = [];
+  let w,h;
+
+  function initCanvas(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    particlesArray = [];
+    for(let i=0;i<60;i++){
+      particlesArray.push({
+        x:Math.random()*w,
+        y:Math.random()*h,
+        r:Math.random()*2+1,
+        dx:(Math.random()-0.5)*0.5,
+        dy:(Math.random()-0.5)*0.5,
+        color:Math.random()>0.5?'#00bfff':'#ff00ff'
+      });
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    for(let p of particlesArray){
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2,false);
+      ctx.fillStyle=p.color;
+      ctx.shadowBlur=10;
+      ctx.shadowColor=p.color;
+      ctx.fill();
+      p.x+=p.dx; p.y+=p.dy;
+      if(p.x<0||p.x>w) p.dx*=-1;
+      if(p.y<0||p.y>h) p.dy*=-1;
+    }
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize',initCanvas);
+  initCanvas();
+  animate();
+</script>
+
+</body>
+</html>
